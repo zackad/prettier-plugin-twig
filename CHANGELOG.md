@@ -2,6 +2,9 @@
 
 ## unreleased
 
+### Bugfixes
+- [GH-143](https://github.com/zackad/prettier-plugin-twig/issues/143) Accept arrays, mappings and negative numbers as default values of macro arguments by @RClaudiuM
+
 ---
 ## 0.18.1 (2026-11-22)
 
