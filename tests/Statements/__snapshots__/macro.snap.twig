@@ -51,3 +51,19 @@
 %}
 
 {% endmacro %}
+
+{% macro button(
+    tag = 'button',
+    variant = 'primary',
+    label,
+    prefix = null,
+    attrs = {},
+    classes = [],
+    options = {
+        size: 1,
+        tags: ['a', 'b']
+    },
+    offset = -1)
+%}
+
+{% endmacro %}
