@@ -90,4 +90,11 @@ describe("Elements", () => {
         });
         expect(actual).toMatchFileSnapshot(snapshotFile);
     });
+
+    it("should keep the code of script and style elements as written #134", async () => {
+        const { actual, snapshotFile } = await run_spec(import.meta.url, {
+            source: "rawText.twig"
+        });
+        await expect(actual).toMatchFileSnapshot(snapshotFile);
+    });
 });

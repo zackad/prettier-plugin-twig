@@ -1,0 +1,36 @@
+<script>
+    // A line comment
+    let count = 1
+    let label = "a  b"
+
+
+      if (count) {
+        render("<b>" + label + "</b>")
+      }
+    {% for i in range(0, 3) %}
+      console.log('{{i}}') // {{ i }}
+    {% endfor %}
+    start(() => { return {% if fast %}1{% else %}2{% endif %} })
+</script>
+
+<div>
+    <script>
+        console.log("one line"); // comment
+    </script>
+    <script src="app.js"></script>
+</div>
+
+<style>
+    .icon::before {
+      content: "a  b";
+    }
+    .icon { color: {{color}} }
+</style>
+
+<script type="text/x-template" id="card">
+    <div>
+        <p>
+            {{ title }}
+        </p>
+    </div>
+</script>
