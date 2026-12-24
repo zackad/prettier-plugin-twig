@@ -46,6 +46,29 @@ const printSeparatedList = (path, print, separator, attrName) => {
     return join([separator, line], path.map(print, attrName));
 };
 
+const isMarkupTemplate = node =>
+    node.attributes.some(
+        ({ name, value }) =>
+            name?.name === "type" && /html|template/.test(value?.value)
+    );
+
+// Line breaks and spaces can change the meaning of code, so only its
+// indentation is adjusted, like Prettier does for scripts it can't parse
+const printRawText = text => {
+    const lines = text
+        .replace(/^\s*\n/, "")
+        .trimEnd()
+        .split("\n");
+    const indentation = lines
+        .map(line => line.search(/\S/))
+        .filter(column => column >= 0)
+        .reduce((a, b) => Math.min(a, b));
+    return join(
+        hardline,
+        lines.map(line => line.slice(indentation))
+    );
+};
+
 const printElement = (node, path, print, options) => {
     // Set a flag in case attributes contain, e.g., a FilterExpression
     node[EXPRESSION_NEEDED] = true;
@@ -60,10 +83,12 @@ const printElement = (node, path, print, options) => {
     const groupElement = Symbol("element");
     node.children = removeSurroundingWhitespace(node.children);
 
+    // For code too, because this reports the syntax errors in its Twig tags
     const childGroups = printChildGroups(node, path, print, "children");
     const closingTag = ["</", node.name, ">"];
     const result = [openingGroup];
-    const joinedChildren = childGroups;
+    const isCode = node.rawText?.trim() && !isMarkupTemplate(node);
+    const joinedChildren = isCode ? printRawText(node.rawText) : childGroups;
     if (isOwnlineElement(node) || isInlineElement(node)) {
         const element = [indent([softline, joinedChildren]), softline];
         result.push(element);

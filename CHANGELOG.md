@@ -2,6 +2,9 @@
 
 ## unreleased
 
+### Bugfixes
+- [GH-134](https://github.com/zackad/prettier-plugin-twig/issues/134) Keep the code of `script` and `style` elements as written, only adjust its indentation by @rubas
+
 ---
 ## 0.18.1 (2026-11-22)
 

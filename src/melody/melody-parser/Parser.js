@@ -31,7 +31,7 @@ import {
 } from "./util.js";
 import { GenericTagParser } from "./GenericTagParser.js";
 import { createMultiTagParser } from "./GenericMultiTagParser.js";
-import { voidElements } from "./elementInfo.js";
+import { rawTextElements, voidElements } from "./elementInfo.js";
 import * as he from "he";
 
 /**
@@ -427,7 +427,7 @@ export default class Parser {
             tokens.expect(Types.ELEMENT_END);
             element.selfClosing = true;
         } else {
-            tokens.expect(Types.ELEMENT_END);
+            const openingTagEnd = tokens.expect(Types.ELEMENT_END);
             if (voidElements[elementName.text]) {
                 element.selfClosing = true;
             } else {
@@ -444,6 +444,12 @@ export default class Parser {
                             tokens.next(); // SLASH
                             tokens.next(); // elementName
                             tokens.expect(Types.ELEMENT_END);
+                            if (rawTextElements[elementName.text]) {
+                                element.rawText = token.source.slice(
+                                    openingTagEnd.end,
+                                    token.pos.index
+                                );
+                            }
                             return true;
                         }
                     }
